@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Rotate Encryption Key</h1>
+<form method="POST" class="card">
+  <label>Old Passphrase</label>
+  <input type="password" name="old_passphrase" required>
+  <div class="grid two">
+    <div>
+      <label>New Passphrase</label>
+      <input type="password" name="new_passphrase" required>
+    </div>
+    <div>
+      <label>Confirm New Passphrase</label>
+      <input type="password" name="confirm_passphrase" required>
+    </div>
+  </div>
+  <button class="btn" type="submit">Rotate Key</button>
+</form>
+{% endblock %}

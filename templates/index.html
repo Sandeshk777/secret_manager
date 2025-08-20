@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Secrets</h1>
+<p class="muted">Showing latest version and number of active versions.</p>
+<table class="table">
+  <thead>
+    <tr><th>Name</th><th>Latest</th><th>Active Versions</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for name, latest, active in secrets %}
+      <tr>
+        <td>{{ name }}</td>
+        <td>v{{ latest }}</td>
+        <td>{{ active }}</td>
+        <td class="actions">
+          <a class="btn" href="{{ url_for('get_secret', name=name) }}">View</a>
+          <a class="btn outline" href="{{ url_for('versions', name=name) }}">Versions</a>
+          <form method="POST" action="{{ url_for('delete_latest', name=name) }}" class="inline">
+            <button class="btn danger" type="submit" onclick="return confirm('Delete latest version of {{ name }}?')">Delete Latest</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="muted">No secrets yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

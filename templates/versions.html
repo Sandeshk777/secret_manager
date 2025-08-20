@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Versions: <span class="mono">{{ name }}</span></h1>
+<table class="table">
+  <thead>
+    <tr><th>Version</th><th>Status</th><th>Created At (UTC)</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for v, created, deleted in rows %}
+      {% set status = "deleted" if deleted else "active" %}
+      <tr class="{{ status }}">
+        <td>v{{ v }}</td>
+        <td>{{ status }}</td>
+        <td class="mono">{{ created }}</td>
+        <td class="actions">
+          {% if not deleted %}
+            <form method="POST" action="{{ url_for('delete_specific', name=name, version=v) }}" class="inline">
+              <button class="btn danger" type="submit" onclick="return confirm('Delete {{ name }} v{{ v }}?')">Delete</button>
+            </form>
+          {% endif %}
+          <a class="btn outline" href="{{ url_for('get_secret', name=name) }}">Get</a>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="muted">No versions.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

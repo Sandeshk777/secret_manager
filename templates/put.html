@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Add Secret</h1>
+<form method="POST" class="card">
+  <div class="grid two">
+    <div>
+      <label>Name</label>
+      <input type="text" name="name" required placeholder="e.g., api_key">
+    </div>
+    <div>
+      <label>Version (optional)</label>
+      <input type="number" name="version" min="1" placeholder="Leave blank for auto">
+    </div>
+  </div>
+  <label>Secret Value</label>
+  <input type="text" name="value" required placeholder="Value is encrypted at rest">
+  <label>Passphrase</label>
+  <input type="password" name="passphrase" required>
+  <button class="btn" type="submit">Save Secret</button>
+</form>
+{% endblock %}

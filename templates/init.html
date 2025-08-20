@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Initialize Database</h1>
+<form method="POST" class="card">
+  <label>Passphrase</label>
+  <input type="password" name="passphrase" required placeholder="Enter a strong passphrase">
+  <button class="btn" type="submit">Initialize</button>
+</form>
+{% endblock %}

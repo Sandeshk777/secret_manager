@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Get Secret: <span class="mono">{{ name }}</span></h1>
+{% if value is not none %}
+  <div class="card">
+    <label>Decrypted Value</label>
+    <pre id="secret-value" class="secret">{{ value }}</pre>
+    <div class="row">
+      <button class="btn" onclick="copyToClipboard('secret-value')">Copy</button>
+      <a class="btn outline" href="{{ url_for('get_secret', name=name) }}">Back</a>
+    </div>
+  </div>
+{% else %}
+  <form method="POST" class="card">
+    <div class="grid two">
+      <div>
+        <label>Version (optional)</label>
+        <input type="number" name="version" min="1" placeholder="Leave blank for latest">
+      </div>
+      <div>
+        <label>Passphrase</label>
+        <input type="password" name="passphrase" required>
+      </div>
+    </div>
+    <button class="btn" type="submit">Retrieve</button>
+  </form>
+{% endif %}
+{% endblock %}
